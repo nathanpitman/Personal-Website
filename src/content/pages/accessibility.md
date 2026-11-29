@@ -26,6 +26,6 @@ I've run automated testing (axe) and a manual run-through with just a keyboard. 
 
 ## Tell me if something's broken
 
-If you hit a problem, or need something in a different format, drop me an email at hello@nathanpitman.com. Let me know the page and what went wrong, and I'll do my best to fix it (or at least get you what you were after).
+If you hit a problem, or need something in a different format, drop me an email at <a href="#" class="contact-email" data-user="hello" data-domain="nathanpitman.com">hello [at] nathanpitman.com</a>. Let me know the page and what went wrong, and I'll do my best to fix it (or at least get you what you were after).
 
 This page was last updated on the 29th of November 2026. I'll update it again whenever something changes.
