@@ -19,13 +19,6 @@ import SidebarElsewhere from './SidebarElsewhere.astro';
         data-domain="nathanpitman.com"
       >hello [at] nathanpitman.com</a>
     </p>
-    <script>
-      const el = document.querySelector('.contact-email');
-      if (el) {
-        el.href = 'mailto:' + el.dataset.user + '@' + el.dataset.domain;
-        el.textContent = el.dataset.user + '@' + el.dataset.domain;
-      }
-    </script>
   </div>
 
   <div class="sidebar-block">
