@@ -777,6 +777,16 @@ a:hover         { color: #6600FF; } /* #0000ee */
   margin-bottom: 0;
 }
 
+.about-body ul,
+.about-body ol {
+  padding-left: 1.4em;
+  margin: 0 0 1em 0;
+}
+
+.about-body li {
+  margin-bottom: 0.15em;
+}
+
 /* 404 page — suggested-articles block below the message */
 .notfound-suggestions {
   margin-top: 8px;
