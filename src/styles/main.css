@@ -1104,6 +1104,13 @@ a:hover         { color: #6600FF; } /* #0000ee */
     border-bottom: 2px solid var(--border-mid);
   }
 
+  /* No sidebar follows (colophon, 404), so no break is needed */
+  .main:last-child {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: none;
+  }
+
   .sidebar {
     display: grid;
     grid-template-columns: 1fr 1fr;
