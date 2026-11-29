@@ -52,19 +52,21 @@ const year = new Date().getFullYear();
 </head>
 <body class={bodyClass || undefined}>
 
+  <a href="#content" class="skip-link">Skip to content</a>
+
   <nav class="site-nav" aria-label="Primary navigation" data-pagefind-ignore>
     <div class="site-nav-inner">
-      <a href="/" class="nav-brand" aria-label="Nathan Pitman – go to homepage">
-        <img class="site-avatar" src="/favicon.svg" alt="Nathan Pitman" width="28" height="28" />
+      <a href="/" class="nav-brand">
+        <img class="site-avatar" src="/favicon.svg" alt="" width="28" height="28" />
         <div class="site-identity-text">
           <span class="hello"><span class="greeting">hello</span>, my name is</span>
           <span class="name">nathan pitman.</span>
         </div>
       </a>
       <ul id="nav-menu">
-        <li class={activeNav === 'recently'  ? 'active' : ''}><a href="/">recently</a></li>
-        <li class={activeNav === 'archives'  ? 'active' : ''}><a href="/archives/">archives</a></li>
-        <li class={activeNav === 'about'     ? 'active' : ''}><a href="/about/">about/contact</a></li>
+        <li class={activeNav === 'recently'  ? 'active' : ''}><a href="/" aria-current={activeNav === 'recently' ? 'page' : undefined}>recently</a></li>
+        <li class={activeNav === 'archives'  ? 'active' : ''}><a href="/archives/" aria-current={activeNav === 'archives' ? 'page' : undefined}>archives</a></li>
+        <li class={activeNav === 'about'     ? 'active' : ''}><a href="/about/" aria-current={activeNav === 'about' ? 'page' : undefined}>about/contact</a></li>
       </ul>
       <div class="nav-actions">
         <button id="search-open-btn" aria-label="Open search" type="button">
@@ -89,6 +91,7 @@ const year = new Date().getFullYear();
     </div>
   </nav>
 
+  <span id="content" tabindex="-1"></span>
   <slot />
 
   <dialog id="search-modal" aria-label="Site search">
@@ -106,10 +109,16 @@ const year = new Date().getFullYear();
           placeholder="Search posts…"
           autocomplete="off"
           aria-label="Search posts"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-controls="modal-search-results"
+          aria-expanded="false"
         />
         <button id="modal-close-btn" type="button" aria-label="Close search">ESC</button>
       </div>
-      <div id="modal-search-results"></div>
+      <div id="modal-search-results" role="listbox" aria-label="Search results"></div>
+      <p id="modal-search-empty" class="no-results" hidden>No results found.</p>
+      <p id="modal-search-status" class="visually-hidden" role="status" aria-live="polite"></p>
     </div>
   </dialog>
 
@@ -118,6 +127,17 @@ const year = new Date().getFullYear();
     const modal = document.getElementById('search-modal');
     const input = document.getElementById('modal-search-input');
     const results = document.getElementById('modal-search-results');
+    const empty = document.getElementById('modal-search-empty');
+    const status = document.getElementById('modal-search-status');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function clearResults() {
+      results.innerHTML = '';
+      empty.hidden = true;
+      status.textContent = '';
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+    }
 
     let pagefind;
 
@@ -135,18 +155,20 @@ const year = new Date().getFullYear();
     function openModal() {
       modal.getAnimations().forEach(a => a.cancel());
       modal.showModal();
-      modal.animate([fromState, toState], animOpts);
+      if (!reduceMotion.matches) modal.animate([fromState, toState], animOpts);
       input.focus();
       ensurePagefind();
     }
 
     function closeModal() {
-      modal.animate([toState, fromState], { ...animOpts, fill: 'forwards' });
-      setTimeout(() => {
+      const finish = () => {
         modal.close();
         input.value = '';
-        results.innerHTML = '';
-      }, animOpts.duration + 20);
+        clearResults();
+      };
+      if (reduceMotion.matches) return finish();
+      modal.animate([toState, fromState], { ...animOpts, fill: 'forwards' });
+      setTimeout(finish, animOpts.duration + 20);
     }
 
     openBtn.addEventListener('click', openModal);
@@ -172,22 +194,38 @@ const year = new Date().getFullYear();
     function selectResult(index) {
       const links = results.querySelectorAll('a');
       if (!links.length) return;
-      links.forEach(a => a.classList.remove('selected'));
+      links.forEach(a => {
+        a.classList.remove('selected');
+        a.setAttribute('aria-selected', 'false');
+      });
       const next = links[(index + links.length) % links.length];
       next.classList.add('selected');
+      next.setAttribute('aria-selected', 'true');
+      input.setAttribute('aria-activedescendant', next.id);
       next.scrollIntoView({ block: 'nearest' });
     }
 
     input.addEventListener('input', async () => {
       const query = input.value.trim();
-      if (!query) { results.innerHTML = ''; return; }
+      if (!query) { clearResults(); return; }
       await ensurePagefind();
       const search = await pagefind.search(query);
       const top = await Promise.all(search.results.slice(0, 8).map(r => r.data()));
-      results.innerHTML = top.length
-        ? top.map(r => `<a href="${r.url}">${r.meta.title}</a>`).join('')
-        : '<p class="no-results">No results found.</p>';
-      if (top.length) selectResult(0);
+      if (input.value.trim() !== query) return; // a newer query is in flight
+      results.innerHTML = top
+        .map((r, i) => `<a href="${r.url}" id="search-result-${i}" role="option" aria-selected="false">${r.meta.title}</a>`)
+        .join('');
+      empty.hidden = top.length > 0;
+      input.setAttribute('aria-expanded', top.length ? 'true' : 'false');
+      if (top.length) {
+        selectResult(0);
+        status.textContent = top.length === 1
+          ? '1 result. Use the up and down arrows to choose, then Enter.'
+          : `${top.length} results. Use the up and down arrows to choose, then Enter.`;
+      } else {
+        input.removeAttribute('aria-activedescendant');
+        status.textContent = 'No results found.';
+      }
     });
 
     input.addEventListener('keydown', e => {
@@ -215,11 +253,12 @@ const year = new Date().getFullYear();
     const animOpts  = { duration: 200, easing: 'ease' };
     const fromState = { opacity: 0, transform: 'translateY(-6px)' };
     const toState   = { opacity: 1, transform: 'translateY(0)' };
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     function openMenu() {
       navMenu.style.display = 'flex';
       navMenu.getAnimations().forEach(a => a.cancel());
-      navMenu.animate([fromState, toState], animOpts);
+      if (!reduceMotion.matches) navMenu.animate([fromState, toState], animOpts);
       hamburger.setAttribute('aria-expanded', 'true');
       hamburger.setAttribute('aria-label', 'Close navigation menu');
     }
@@ -228,6 +267,7 @@ const year = new Date().getFullYear();
       hamburger.setAttribute('aria-expanded', 'false');
       hamburger.setAttribute('aria-label', 'Open navigation menu');
       navMenu.getAnimations().forEach(a => a.cancel());
+      if (reduceMotion.matches) { navMenu.style.display = ''; return; }
       const anim = navMenu.animate([toState, fromState], { ...animOpts, fill: 'forwards' });
       setTimeout(() => { navMenu.style.display = ''; anim.cancel(); }, animOpts.duration + 20);
     }
@@ -255,7 +295,7 @@ const year = new Date().getFullYear();
 
   <footer class="site-footer" data-pagefind-ignore>
     <div class="site-footer-inner">
-      &copy; 2003&ndash;{year} Nathan Pitman &middot; <a href="/colophon/">Colophon</a> &middot; <a href="/llms.txt">/llms.txt</a>
+      &copy; 2003&ndash;{year} Nathan Pitman &middot; <a href="/colophon/">Colophon</a> &middot; <a href="/accessibility/">Accessibility</a> &middot; <a href="/llms.txt">/llms.txt</a>
     </div>
   </footer>
 

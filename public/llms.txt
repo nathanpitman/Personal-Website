@@ -12,6 +12,7 @@ The blog posts are a mix of historical artefacts written between 2002 and 2013 (
 - [About](https://nathanpitman.com/about/): Background on Nathan Pitman and his career
 - [Archives](https://nathanpitman.com/archives/): Full chronological index of all posts (2002–2013)
 - [Colophon](https://nathanpitman.com/colophon/): What the site is built with — Astro, fonts, hosting, search, automation
+- [Accessibility](https://nathanpitman.com/accessibility/): How accessible the site is, known issues, and how to report a problem
 
 ## Feeds
 

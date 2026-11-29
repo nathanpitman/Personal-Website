@@ -27,6 +27,8 @@ Not covered: testing with a real screen reader (VoiceOver, NVDA), 200% text zoom
 
 Ranked by impact. "Fails" means a WCAG 2.2 AA failure; "Advisory" means good practice that isn't strictly required at AA.
 
+**Update, 29 November 2026:** issues 1–8 are fixed in the same branch (see "Fixes made" below). Issue 9 is left as it is on purpose.
+
 | # | Issue | WCAG | Status | Where | Suggested fix |
 |---|---|---|---|---|---|
 | 1 | Active nav item is white text on `#999999`: **2.84:1** (needs 4.5:1). | 1.4.3 Contrast (Minimum) | Fails | `--active-bg` in `src/styles/main.css`, every page | Darken `--active-bg` to `#767676` (4.54:1) or `#6b6b6b` (5.33:1). |
@@ -44,10 +46,21 @@ Ranked by impact. "Fails" means a WCAG 2.2 AA failure; "Advisory" means good pra
 - **Comments and likes** are pulled from Bluesky and Mastodon. The markup is ours, but the text and avatars come from other people.
 - **Google Analytics** loads a script but adds nothing visible.
 
-## Next steps
+## Fixes made
 
-1. Fix issues 1–4 (all small, mostly in `BaseLayout.astro` and one CSS token).
-2. Add the skip link and reduced-motion handling (5, 6).
-3. Do a short VoiceOver pass on the home page, a post and the search dialog.
-4. Update the "Known issues" section and the "last reviewed" date on the accessibility page.
-5. Add a route for the page (a copy of `src/pages/colophon.astro` pointing at the `accessibility` entry) and link it from the footer next to Colophon.
+1. `--active-bg` is now `#707070` (white on it is 4.95:1).
+2. Search has a visually hidden `role="status"` line that reads the result count, or "No results found.". The visible "No results found." is now a separate element, outside the results list.
+3. Search uses the ARIA combobox pattern: the field has `role="combobox"`, `aria-expanded` and `aria-activedescendant`, and the results are a `role="listbox"` of `role="option"` links with `aria-selected`. The highlighted result also gets a dark left bar, not just a pale grey background.
+4. The home links (nav and sidebar `SiteIdentity`) no longer have an `aria-label`. The avatar has `alt=""`, so the link's name is the greeting you see.
+5. A "Skip to content" link is the first thing on every page. It jumps to `#content`, just before the page content.
+6. Smooth scrolling only runs under `prefers-reduced-motion: no-preference`. The search dialog and mobile menu skip their animations when "reduce motion" is set.
+7. The active nav link has `aria-current="page"`.
+8. The search row shows a 2px dark underline while the field has focus.
+9. Not changed: archive post bodies are left as written. The accessibility page says so.
+
+The accessibility page is now live at `/accessibility/` (route `src/pages/accessibility.astro`), linked from the footer and listed in `public/llms.txt`.
+
+## Still to do
+
+- A VoiceOver or NVDA pass on the home page, a post and the search dialog.
+- Optionally, add a visually hidden "(opens in a new tab)" to `target="_blank"` links at render time, without touching post bodies.

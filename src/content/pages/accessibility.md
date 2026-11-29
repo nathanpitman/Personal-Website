@@ -7,7 +7,7 @@ I want this site to work for anyone who lands on it, however they're reading it 
 
 ## What I'm aiming for
 
-The target is the [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/) at level AA. I think the site is **partially compliant** at the moment. Most of it meets the standard, and the bits that don't are listed below.
+The target is the [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/) at level AA. I think the site is **partially compliant** at the moment. The templates (navigation, search, page layouts) should meet it, but the old archive posts below probably don't, all of the time.
 
 ## What should work
 
@@ -15,18 +15,14 @@ The target is the [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.
 - Pages use proper headings and landmarks, so screen readers can jump about.
 - Text can be zoomed to 200% (and the layout copes down to a 320px wide screen) without anything disappearing off the side.
 - Body text has strong contrast against the background.
-- Search (the magnifying glass, or ⌘K) opens in a dialog you can close with Escape.
+- There's a "skip to content" link at the top of every page (press Tab once to see it).
+- Search (the magnifying glass, or ⌘K) opens in a dialog you can close with Escape. Screen readers are told how many results came back, and which one is highlighted as you arrow through them.
+- If you've turned on "reduce motion" on your device, the site stops animating.
 - Images have text alternatives.
 
-## Things I know aren't right yet
+## How I checked
 
-I last checked the site on 29 November 2026, using automated testing (axe) and a keyboard run-through. That turned up a few things I'm fixing:
-
-- The highlighted item in the top navigation is pale grey with white text, which isn't enough contrast.
-- When you search, a screen reader isn't told how many results came back (or that there were none), and using the arrow keys to move through results isn't announced.
-- The link back to the home page is labelled "Nathan Pitman – go to homepage", which doesn't match the greeting you see on screen. That can trip up voice control.
-- There's no "skip to content" link yet, so keyboard users have to tab past the navigation on every page.
-- The search animation and smooth scrolling ignore your "reduce motion" setting.
+I last checked the site on 29 November 2026, using automated testing (axe) and a run-through with just a keyboard. That turned up a handful of problems (some faint grey text in the navigation, search results that weren't read out to screen readers, no "skip to content" link, animations that ignored "reduce motion") and I've fixed all of them. I haven't done a proper pass with a screen reader yet, so there may well be things I've missed.
 
 ## The old stuff
 
@@ -40,4 +36,4 @@ Comments and likes under posts come from Bluesky and Mastodon, so the words and 
 
 If you hit a problem, or need something in a different format, drop me a message on [Bluesky](https://bsky.app/profile/nathanpitman.com) or [LinkedIn](https://www.linkedin.com/in/nathanpitman/). Let me know the page and what went wrong, and I'll do my best to fix it (or at least get you what you were after).
 
-This page was written on 29 November 2026 and will be updated whenever I fix one of the issues above.
+This page was written on 29 November 2026. I'll update it whenever something changes.
