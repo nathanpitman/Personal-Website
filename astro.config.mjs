@@ -9,6 +9,7 @@ export default defineConfig({
     collections: true,
   },
   redirects: {
+    '/accessibility': '/colophon/#accessibility',
     '/tag/consoles': '/tag/gaming',
     '/tag/games': '/tag/gaming',
     '/tag/linux': '/tag/technology',
