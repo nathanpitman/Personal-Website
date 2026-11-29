@@ -35,12 +35,12 @@ There's a machine-readable site summary at [/llms.txt](/llms.txt) following the 
 
 ## Accessibility
 
-I'd love for this site to work for anyone who lands on it. This might just be a small personal blog, but that's no excuse for being lazy about accessibility.
-
 I target [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/) at level AA. The site is **reasonably compliant**. The templates (navigation, search, page layouts) should meet the standard, but some very old archive posts probably won't.
 
 I've run automated testing (axe) and a manual run-through with a keyboard. I haven't done a proper pass with a screen reader though.
 
 If you hit a problem, or need something in a different format, just drop me an email at <a href="#" class="contact-email" data-user="hello" data-domain="nathanpitman.com">hello [at] nathanpitman.com</a>.
+
+## Updates
 
 This page was last updated on the 29th of November 2026. I'll update it again whenever something changes.
